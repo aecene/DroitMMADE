@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiz MMADE 26/27 · Droit · Sorbonne Université</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#1b1b1b;--mut:#6b6b6b;--line:#1b1b1b;--ac:#F3C300;--acs:#fff3b8;--acd:#1b1b1b;--bad:#e5484d;--bads:#ffe3e3;--ok:#2fb344;--oks:#dcf7e0;--warm:#fff3b8}
+body.dark{--bg:#141414;--card:#1f1f1f;--ink:#f5f5f5;--mut:#a8a8a8;--line:#F3C300;--acs:#3a3200;--bads:#4a1d1f;--oks:#16381c;--warm:#3a3200}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));transition:background .3s,color .3s;background-image:radial-gradient(var(--acs) 2px,transparent 2px);background-size:26px 26px}
+.app{width:100%;max-width:680px;position:relative}
+.theme{position:absolute;top:0;right:0;width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:var(--ac);cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 var(--line);transition:transform .2s}
+.theme:hover{transform:rotate(20deg) scale(1.08)}.theme svg{width:24px;height:24px;stroke:#1b1b1b;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon{display:none}body.dark .theme .sun{display:none}body.dark .theme .moon{display:block}
+.top{text-align:center;margin:8px 56px 18px}
+.top small{display:inline-block;background:var(--ac);color:#1b1b1b;letter-spacing:.1em;text-transform:uppercase;font-weight:800;font-size:12px;padding:4px 12px;border:2px solid var(--line);border-radius:20px;transform:rotate(-2deg)}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:10px 0;font-weight:900}
+h1 span{background:var(--ac);color:#1b1b1b;padding:0 8px;border-radius:8px;display:inline-block;transform:rotate(1.5deg)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:7px 7px 0 var(--ac),7px 7px 0 3px var(--line);margin-right:7px;overflow:hidden}
+.bar{height:14px;background:var(--acs);border:2.5px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 8px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .5s cubic-bezier(.3,1.5,.5,1);border-right:2.5px solid var(--line)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-weight:700;font-size:14px;margin-bottom:14px}
+.menu{border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:6px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.menu svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;background:var(--ac);color:#1b1b1b;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);border-radius:20px;padding:3px 12px;margin-bottom:12px;transform:rotate(-1.5deg)}
+.q{font-size:clamp(19px,4.6vw,22px);font-weight:800;line-height:1.3;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:13px 16px;margin:0 0 10px;font:inherit;font-weight:600;color:inherit;min-height:54px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s,background .2s}
+.opt:hover:not(:disabled){background:var(--acs);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line)}
+.opt:active:not(:disabled){transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.opt:disabled{cursor:default;box-shadow:none;transform:none}
+.opt.ok{background:var(--oks);border-color:var(--ok);animation:yay .5s ease}.opt.ko{background:var(--bads);border-color:var(--bad);animation:shake .45s ease}
+.fb{background:var(--warm);border:2.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 4px;font-size:16px;animation:rise .35s ease both}
+.btn{display:block;width:100%;border:3px solid #1b1b1b;border-radius:16px;background:var(--ac);color:#1b1b1b;font:inherit;font-weight:900;padding:15px;min-height:54px;margin-top:14px;cursor:pointer;box-shadow:4px 4px 0 #1b1b1b;transition:transform .12s,box-shadow .12s;animation:rise .35s ease both}
+body.dark .btn{border-color:var(--ac);box-shadow:4px 4px 0 var(--ac)}
+.btn:hover{transform:translate(-2px,-2px)}.btn:active{transform:translate(3px,3px);box-shadow:0 0 0}
+.c{text-align:center}.big{font-size:64px;font-weight:900;line-height:1;margin:10px 0;background:var(--ac);color:#1b1b1b;display:inline-block;padding:4px 18px;border-radius:16px;border:3px solid var(--line);transform:rotate(-2deg);animation:pop .7s .2s both}
+.verdict{font-size:26px;font-weight:900;margin:12px 0 4px}
+.note{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
+.lab{display:block;text-align:left;font-weight:800;font-size:14px;margin:14px 0 6px}
+.inp{width:100%;font:inherit;font-weight:600;padding:13px 16px;border:2.5px solid var(--line);border-radius:14px;min-height:52px;background:var(--card);color:var(--ink)}
+.inp:focus{outline:none;background:var(--acs)}
+.seg{display:flex;gap:10px}.seg button{flex:1;font:inherit;font-weight:800;padding:14px 8px;min-height:52px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer;transition:transform .15s}
+.seg button.on{background:var(--ac);color:#1b1b1b;transform:rotate(-1.5deg) scale(1.04);box-shadow:3px 3px 0 var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.inp.err{border-color:var(--bad);animation:shake .4s}
+.hero{width:96px;height:96px;margin:0 auto 4px;animation:bob 2s ease-in-out infinite}
+.slide{animation:slidein .45s cubic-bezier(.3,1.3,.5,1) both}
+.stag>*{animation:rise .4s ease both}
+.ico{width:110px;height:110px}.anim{display:inline-block}
+.a0{animation:shake .6s ease 2 .3s}.a1{animation:bob 1.6s ease-in-out infinite}.a2{animation:pop .7s ease both,bob 2s ease-in-out .7s infinite}
+.a3{animation:spin 1.2s ease both,pulse 1.6s ease-in-out 1.2s infinite}.a4{animation:pop .8s ease both,pulse 1.4s ease-in-out .8s infinite}.a5{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both,pulse 1.2s ease-in-out .9s infinite}
+@keyframes slidein{from{opacity:0;transform:translateX(60px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes yay{40%{transform:scale(1.05) rotate(-1deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-4deg)}75%{transform:translateX(8px) rotate(4deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes spin{from{transform:rotate(-360deg) scale(0)}to{transform:none}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}to{opacity:1}}
+.pseudo{font-weight:900;font-size:20px;margin-bottom:6px;word-break:break-word}
+.sub{color:var(--mut);font-size:14px;font-weight:700}
+.thx{font-style:italic;font-weight:800;margin-top:16px;background:var(--acs);display:inline-block;padding:4px 14px;border-radius:12px}
+.end{position:relative;overflow:hidden}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(460px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app">
+<button class="theme" id="th" aria-label="Mode clair / sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button>
+<div class="top"><small>Quiz MMADE 26/27 · Sorbonne Université</small><h1>Droit des affaires : <span>le quiz</span></h1></div>
+<div class="card" id="box"></div>
+<p class="note">Ceci est un jeu. Merci de te référer à ton cours pour l'exactitude et le détail des bonnes réponses.<br>Quiz MMADE 26/27 · Sorbonne Université<br><b>Le troubadour vous remercie</b></p>
+</div>
+<script>
+const D="Définition",M="QCM",K="Étude de cas";
+const Q=[
+[D,"Quelle notion correspond à : « la règle qui dit quel TYPE de tribunal juge l'affaire » ?",["La compétence matérielle","La compétence territoriale","Le référé"],"Matérielle = quel juge ? Territoriale = dans quelle ville ?"],
+[M,"La Cour de cassation juge…",["Le droit, jamais les faits","Les faits une seconde fois","Uniquement les crimes"],"Elle vérifie que la règle de droit a été bien appliquée : ce n'est pas un 3e procès sur les faits."],
+[K,"Léa est licenciée par son employeur du secteur privé et conteste. Quel juge est compétent ?",["Le conseil de prud'hommes","Le tribunal administratif","La cour d'assises"],"Les conflits individuels salarié / employeur de droit privé relèvent des prud'hommes."],
+[M,"Un petit litige de moins de 10 000 € est traité par…",["Le pôle de proximité du tribunal judiciaire","Le Conseil d'État","La cour criminelle départementale"],"Le pôle de proximité traite les petits litiges (moins de 10 000 €)."],
+[M,"Le conciliateur de justice cherche un accord à l'amiable pour les litiges de moins de…",["5 000 €","500 €","50 000 €"],"Le conciliateur : moins de 5 000 €."],
+[K,"Un locataire et son propriétaire se disputent sur un bail d'habitation. Qui est seul compétent ?",["Le JCP (juge des contentieux de la protection)","Le tribunal de commerce","Le conseil de prud'hommes"],"Le JCP a une compétence exclusive pour le bail d'habitation, le crédit à la consommation et le crédit immobilier."],
+[K,"Un particulier est en litige avec une petite entreprise. Que peut-il faire ?",["Choisir entre le tribunal de commerce et le tribunal judiciaire","Saisir uniquement le tribunal de commerce","Saisir uniquement les prud'hommes"],"Un particulier peut choisir commerce ou judiciaire."],
+[M,"Une procédure collective (redressement judiciaire d'une société) est traitée par…",["Le tribunal de commerce","Le tribunal de police","Le conseil de prud'hommes"],"Défaut de paiement d'une société, redressement judiciaire : tribunal de commerce."],
+[D,"Quelle procédure correspond à : « procédure judiciaire d'urgence, mesures provisoires, avec débat contradictoire » ?",["Le référé","Le pourvoi en cassation","La médiation"],"Le référé existe au tribunal judiciaire, de commerce et aux prud'hommes."],
+[D,"Quelle infraction correspond à : « infraction plus grave que la contravention (jusqu'à 10 ans de prison), jugée par le tribunal correctionnel » ?",["Un délit","Un crime","Une contravention"],"Contravention : tribunal de police. Délit : correctionnel. Crime : assises."],
+[M,"La cour d'assises juge…",["Les crimes (15 ans de réclusion et plus)","Les contraventions","Les litiges de bail"],"Les crimes, jusqu'à la perpétuité."],
+[M,"Les contraventions sont jugées par…",["Le tribunal de police","Le tribunal de commerce","Le Conseil constitutionnel"],"Ce sont les infractions les moins graves."],
+[M,"Quelle est la dernière instance de l'ordre administratif ?",["Le Conseil d'État","La Cour de cassation","Le tribunal des conflits"],"Il vérifie aussi la validité des décrets."],
+[D,"Quelle institution correspond à : « vérifie que la loi respecte la Constitution » ?",["Le Conseil constitutionnel","Le Conseil d'État","La Haute Cour"],"Il ne juge pas les litiges entre particuliers."],
+[D,"Quelle juridiction correspond à : « tranche quand les deux ordres, judiciaire et administratif, se déclarent compétents » ?",["Le Tribunal des conflits","La Cour de justice de la République","La CEDH"],"C'est l'arbitre entre les deux ordres."],
+[K,"Un appartement est situé à Marseille, le syndic est à Paris. Quel tribunal est territorialement compétent pour le logement ?",["Marseille, lieu du logement","Paris, siège du syndic","Au choix des parties"],"Compétence exclusive pour l'habitation : le lieu où se trouve le logement."],
+[K,"Un salarié en télétravail attaque son employeur aux prud'hommes. Quel lieu est possible ?",["Le domicile du salarié","Uniquement le siège à l'étranger","Aucun, il doit aller à Paris"],"En télétravail : domicile du salarié. Possible aussi : lieu d'embauche ou siège de l'entreprise."],
+[D,"Quelle juridiction correspond à : « destitue uniquement le Président de la République » ?",["La Haute Cour","La Cour de justice de la République","Le Conseil constitutionnel"],"La Cour de justice de la République juge les responsables politiques (ministres)."],
+[M,"Un litige entre un assuré et la CAF relève du…",["Pôle social","Pôle de proximité","Tribunal de police"],"Le pôle social juge les litiges avec les organismes de sécurité sociale (URSSAF, CAF, CPAM…)."],
+[M,"Que fait la cour d'appel, contrairement à la Cour de cassation ?",["Elle revoit les faits ET le droit","Elle ne revoit que le droit","Elle ne juge que les crimes"],"L'appel fait réexaminer le jugement : faits et droit."],
+[D,"Quelle notion correspond à : « accord entre personnes qui crée, modifie ou éteint des obligations » ?",["Le contrat","Le litige","La clause"],"Définition du contrat, art. 1101 du Code civil."],
+[K,"Dans une vente, le vendeur livre et l'acheteur paie. Quel type de contrat est-ce ?",["Synallagmatique","Unilatéral","À titre gratuit"],"Synallagmatique : chaque partie a une obligation envers l'autre."],
+[D,"Quel contrat correspond à : « clauses non négociables fixées à l'avance par une partie » ?",["Le contrat d'adhésion","Le contrat de gré à gré","Le contrat solennel"],"Attention : un contrat synallagmatique n'est pas un contrat « imposé » (c'est l'adhésion)."],
+[M,"Une assurance habitation est un contrat…",["Aléatoire","Instantané","Solennel"],"On ne sait pas si l'événement (incendie…) se produira."],
+[M,"Une vente immobilière exige un acte notarié : c'est un contrat…",["Solennel","Consensuel","À titre gratuit"],"Solennel : il exige une forme particulière."],
+[D,"Quelle notion correspond à : « proposition précise et ferme de contracter » ?",["L'offre","L'avenant","La mise en demeure"],"Art. 1114."],
+[K,"Tu reçois un mail : « Sans réponse de votre part, vous achetez ». Tu ne réponds pas. Que se passe-t-il ?",["Pas de contrat : le silence ne vaut pas acceptation","Le contrat est formé","Tu dois des dommages et intérêts"],"Art. 1120 : le silence ne vaut pas acceptation."],
+[K,"Une offre est valable jusqu'à dimanche mais l'offrant la retire samedi. Quelle conséquence ?",["Rupture fautive : dommages et intérêts possibles","Aucune, il est libre","Le contrat est automatiquement annulé"],"Une offre avec délai doit être maintenue jusqu'à la date."],
+[M,"Pendant la négociation précontractuelle, la seule limite est…",["La bonne foi","Le formalisme notarié","Le préavis"],"Négociation libre : chacun peut dire non, mais sans mauvaise foi."],
+[M,"Quelles sont les 3 conditions de validité d'un contrat ?",["Consentement, capacité, contenu licite et certain","Offre, acceptation, signature","Écrit, témoin, notaire"],"Sans elles, le contrat risque la nullité."],
+[K,"Tu achètes un tableau en le croyant authentique. Le vendeur le croyait aussi. Quel vice du consentement ?",["L'erreur","Le dol","La violence"],"Erreur (art. 1132) : sans intention de tromper."],
+[K,"Un vendeur cache volontairement un grave défaut de la voiture. Quel vice ?",["Le dol","L'erreur","L'imprévision"],"Dol (art. 1137) : tromperie intentionnelle."],
+[D,"Quel vice correspond à : « pression morale ou physique, contrainte, abus de dépendance » ?",["La violence","Le dol","L'erreur"],"Art. 1140."],
+[D,"Quelle sanction correspond à : « fait disparaître un contrat invalide » ?",["La nullité","La résolution","La clause pénale"],"Art. 1178 : chacun rend ce qu'il a reçu."],
+[M,"Un mineur ou un majeur sous tutelle…",["N'a pas pleine capacité","A toujours pleine capacité","Ne peut jamais contracter"],"Il ne peut pas faire seul certains actes."],
+[M,"Au-delà de quel montant une preuve écrite est-elle exigée ?",["1 500 €","150 €","15 000 €"],"En dessous, un contrat écrit n'est pas obligatoire."],
+[M,"En droit français, un engagement « à vie »…",["N'existe pas","Est la règle","Est possible pour les sociétés seulement"],"Il n'existe pas d'engagement perpétuel."],
+[K,"Le contrat Alice–Bob oblige-t-il Chloé, qui n'a rien signé ?",["Non : effet relatif du contrat","Oui : force obligatoire","Oui si elle est associée"],"Art. 1199 : le contrat n'oblige en principe que ses signataires."],
+[D,"Quelle obligation correspond à : « s'engager à obtenir un résultat précis ; sinon le débiteur est en faute » ?",["L'obligation de résultat","L'obligation de moyens","L'obligation naturelle"],"Exemple : le transporteur doit livrer le colis."],
+[K,"Un médecin soigne un patient sans garantir la guérison. Quelle obligation ?",["De moyens","De résultat","Aucune"],"Obligation de moyens : faire les efforts normalement attendus."],
+[D,"Quelle étape correspond à : « demande formelle de respecter l'obligation, par lettre avec accusé de réception » ?",["La mise en demeure","L'astreinte","L'avenant"],"Art. 1344."],
+[K,"Le prestataire n'a rien livré, tu refuses de payer. Quel mécanisme joue ?",["L'exception d'inexécution","La force majeure","La rétractation"],"Art. 1219 : suspendre sa propre obligation. Elle doit rester proportionnée."],
+[M,"La résolution est…",["La fin du contrat à cause d'une inexécution grave","Une baisse du prix","Une pénalité par jour de retard"],"Art. 1224. Baisse du prix = réduction du prix. Pénalité par jour = astreinte."],
+[K,"Préjudice de 400 € mais clause pénale de 4 000 €. Que peut faire le juge ?",["Réduire la clause si elle est excessive","L'appliquer obligatoirement","Annuler tout le contrat"],"Art. 1231-5."],
+[D,"Quelle notion correspond à : « événement extérieur, imprévisible et irrésistible qui empêche l'exécution » ?",["La force majeure","L'imprévision","Le dol"],"Art. 1218. Une simple hausse de coûts n'est pas automatiquement une force majeure."],
+[K,"Le prix d'une matière première explose : l'exécution est possible mais ruineuse. Quel mécanisme ?",["L'imprévision : renégociation possible","La force majeure","La nullité"],"Art. 1195."],
+[K,"Tu commandes un sac sur Internet. Tu changes d'avis. Que peux-tu faire ?",["Te rétracter sous 14 jours, sans motif","Rien, c'est ferme","Te rétracter sous 1 an"],"Droit de rétractation : 14 jours pour de nombreux contrats à distance (exceptions : bien personnalisé)."],
+[K,"Tu verses 100 € d'ARRHES puis tu annules. Que se passe-t-il ?",["Tu perds les 100 €, rien de plus","Tu dois payer tout le prix","Tu es remboursé"],"Arrhes : on peut se dédire mais on perd la somme."],
+[K,"Tu verses 100 € d'ACOMPTE sur 500 € puis tu changes d'avis. Que se passe-t-il ?",["L'engagement est ferme, le reste est dû","Tu perds seulement 100 €","Tu es remboursé"],"Acompte : paiement partiel, engagement ferme."],
+[D,"Quelle notion correspond à : « clause qui crée un déséquilibre significatif au détriment du consommateur » ?",["La clause abusive","La clause pénale","La clause d'exclusivité"],"Elle est réputée non écrite (art. L212-1 C. conso.)."],
+[M,"Quel est le capital minimum d'une SA ?",["37 000 €","1 €","100 000 €"],"Art. L224-2. SAS et SARL : capital libre."],
+[M,"Combien d'associés peut avoir une SARL ?",["De 2 à 100","1 seul","Minimum 7"],"Art. L223-1."],
+[D,"Quelle société correspond à : « SAS avec un seul actionnaire » ?",["La SASU","L'EURL","La SA"],"Elle peut devenir SAS si un associé arrive."],
+[M,"Quel est le représentant légal obligatoire d'une SAS ?",["Le président","Le gérant","Le commissaire aux apports"],"Art. L227-6."],
+[M,"Quel est le représentant légal d'une SARL ou d'une EURL ?",["Le gérant","Le président","Le directoire"],"Une personne physique ; une SARL peut avoir des cogérants."],
+[M,"EURL et EARL, c'est…",["Deux choses différentes","La même chose","Deux noms de la SA"],"EURL : SARL à associé unique. EARL : agricole."],
+[M,"Combien d'actionnaires au minimum pour une SA cotée ?",["7","2","1"],"2 minimum, 7 si cotée (art. L225-1)."],
+[D,"Quelle clause correspond à : « autorisation des actionnaires en place pour l'entrée d'un nouvel actionnaire » ?",["L'agrément","La préemption","L'anti-dilution"],"Les statuts fixent majorité, procédure et délai."],
+[D,"Quelle clause correspond à : « droit prioritaire d'acheter les actions mises en vente, au même prix que le tiers » ?",["La préemption","L'agrément","L'exclusion"],"Elle joue aux mêmes conditions que l'offre du tiers."],
+[K,"Bob veut vendre ses actions à Dan. Alice et Chloé doivent accepter Dan pour qu'il entre. Quelle clause ?",["L'agrément","La préemption","L'exclusion"],"Agrément = accepter ou refuser un nouvel actionnaire."],
+[K,"Bob vend ses actions 3 000 € à Dan. Alice veut les acheter en priorité au même prix. Quelle clause ?",["La préemption","L'agrément","Le droit de veto"],"Préemption = acheter en priorité."],
+[M,"Quel accord est privé et confidentiel entre actionnaires ?",["Le pacte d'associés","Les statuts","Le Kbis"],"Les statuts sont constitutifs, déposés et généralement publics."],
+[M,"Durée maximale d'une société ?",["99 ans, renouvelable","10 ans","Illimitée"],"Art. 1838."],
+[M,"L'apport en industrie (travail, savoir-faire)…",["N'entre PAS dans le capital social","Est le plus gros du capital","Est évalué par le notaire"],"Art. 1843-2."],
+[K,"Capital de 10 000 € : Paul apporte 7 000 €, Léa 3 000 €. Quelle répartition ?",["70 % et 30 %","50 % et 50 %","7 % et 3 %"],"7 000 € sur 10 000 € = 70 % du capital."],
+[M,"Qui évalue un apport en nature ?",["Un commissaire aux apports","Le greffier","Le juge des enfants"],"Professionnel indépendant, par exemple expert-comptable."],
+[M,"Le coût d'une annonce légale est de l'ordre de…",["150 à 200 €","5 €","2 000 €"],"Publication de la création dans un journal d'annonces légales."],
+[M,"Le guichet unique des formalités d'entreprise est géré par…",["L'INPI","La CAF","L'URSSAF seule"],"Service en ligne pour les formalités."],
+[D,"Quelle notion correspond à : « capacité d'avoir ses propres droits et obligations, acquise à l'immatriculation » ?",["La personnalité morale","Le capital social","Le pacte d'associés"],"Art. 1842. L'immatriculation au RCS marque le début officiel de la vie juridique."],
+[K,"La société A achète 100 % des actions de B. Que reprend-elle ?",["L'actif ET le passif (dettes)","Seulement l'actif","Seulement les machines"],"Achat d'actions = on achète tout, dettes comprises."],
+[K,"Tu veux reprendre les machines et la marque de B, sans ses dettes. Quelle opération ?",["Un achat d'actifs","Un achat d'actions","Un earn-out"],"Achat d'actifs : on choisit les éléments à reprendre."],
+[D,"Quel document correspond à : « document précontractuel signé par les deux parties (périmètre, prix cible, calendrier) » ?",["La LOI","Le SPA","Le GAP"],"LOI = lettre d'intention."],
+[D,"Quelle garantie correspond à : « si une dette cachée apparaît après l'achat, le vendeur indemnise l'acquéreur » ?",["Le GAP","L'earn-out","Le NDA"],"GAP = garantie d'actif et de passif."],
+[D,"Quel mécanisme correspond à : « une partie du prix est versée par tranches, selon les résultats » ?",["L'earn-out","Le locked box","Le closing"],"Complément de prix."],
+[M,"Dans une opération de M&A, quelle étape vient en premier ?",["Le NDA","Le closing","Le SPA"],"Ordre : NDA, LOI, due diligence, SPA, GAP, closing."],
+[D,"Quel mécanisme de prix correspond à : « prix fixé à une date de référence, qui ne change plus » ?",["Le locked box","L'ajustement post-acquisition","L'astreinte"],"Pas d'ajustement au closing."],
+[K,"Deux associés à 50 / 50 sont en désaccord sur un recrutement : rien ne se décide. De quoi s'agit-il ?",["D'un blocage","D'une exclusion","D'une préemption"],"Il faut prévoir dans les statuts une médiation ou confier certaines décisions au dirigeant."],
+[M,"Quelle est la différence entre droit civil et droit pénal ?",["Civil : réparer un dommage. Pénal : punir une infraction","Civil : prison. Pénal : dommages et intérêts","Aucune"],"Un même fait peut donner les deux."],
+[K,"Un voleur est condamné par le tribunal et la victime demande aussi réparation. De quel droit s'agit-il ?",["Pénal ET civil","Pénal seulement","Administratif"],"Pénal : punir. Civil : réparer."],
+[D,"Quelle infraction correspond à : « tromper quelqu'un par mensonge ou manœuvre pour obtenir de l'argent ou un bien » ?",["L'escroquerie","L'abus de confiance","Le vol"],"Exemple : faux site de vente."],
+[K,"Marc passe devant un blessé sans appeler les secours, alors qu'il le pouvait sans risque. Quel délit ?",["La non-assistance à personne en danger","Le vol","L'abus de confiance"],"Délit d'abstention, art. 223-6."],
+[D,"Quelle notion correspond à : « commencer l'infraction sans la terminer, pour une raison indépendante de sa volonté » ?",["La tentative","Le mobile","La contrainte"],"Elle est sanctionnée."],
+[M,"Le mobile (la raison personnelle d'agir)…",["Ne supprime pas l'infraction","Supprime l'infraction","Remplace l'intention"],"Voler pour nourrir sa famille reste un vol."],
+[D,"Quelle notion correspond à : « celui qui aide ou pousse à commettre l'infraction » ?",["Le complice","L'auteur","Le procureur"],"Exemple : celui qui guette pendant le vol."],
+[K,"Casser une vitre pour sauver un enfant enfermé dans une voiture : quelle cause d'irresponsabilité ?",["L'état de nécessité","La légitime défense","L'absence de discernement"],"Acte proportionné pour éviter un danger plus grave."],
+[K,"Tu repousses un agresseur qui t'attaque, de façon proportionnée. Quelle cause d'irresponsabilité ?",["La légitime défense","L'état de nécessité","La contrainte"],"Riposte nécessaire et proportionnée à une attaque injustifiée."],
+[M,"Qui décide de poursuivre ou de classer sans suite ?",["Le parquet (procureur)","Le JAP","Le notaire"],"Il reçoit l'enquête et décide."],
+[M,"Une décision de non-culpabilité pour un DÉLIT s'appelle…",["Une relaxe","Un acquittement","Une cassation"],"Relaxe (délit), acquittement (crime)."],
+[M,"Une décision de non-culpabilité pour un CRIME s'appelle…",["Un acquittement","Une relaxe","Une astreinte"],"Fondée sur l'intime conviction des jurés."],
+[D,"Quel juge correspond à : « décide de la détention provisoire » ?",["Le JLD","Le JAP","Le JAF"],"Juge des libertés et de la détention."],
+[D,"Quel juge correspond à : « suit l'exécution de la peine et décide de son aménagement » ?",["Le JAP","Le JLD","Le juge des enfants"],"Exemple : bracelet électronique."],
+[M,"En cas de décès, le partenaire pacsé…",["N'est pas héritier automatique","Est héritier légal","Hérite de tout toujours"],"Avec testament, la part va au partenaire ; sinon la famille hérite. Le conjoint marié est héritier légal."],
+[M,"Quelles obligations automatiques en concubinage ?",["Aucun devoir ni héritage automatique","Fidélité et assistance","Secours et héritage légal"],"Union de fait, sans formalité."],
+[M,"Dans un divorce par consentement mutuel…",["Chaque époux prend son propre avocat","Un avocat commun suffit","Aucun avocat n'est nécessaire"],"Pas d'avocat commun."],
+[K,"Un couple est séparé depuis 18 mois et ne vit plus ensemble. Quel cas de divorce ?",["Altération définitive du lien conjugal","Divorce pour faute","Consentement mutuel obligatoire"],"Les époux ne vivent plus ensemble depuis au moins 1 an."],
+[M,"Délai de réflexion après réception de la convention de divorce par consentement mutuel ?",["15 jours","48 heures","3 mois"],"Puis signature, enregistrement chez le notaire et mention à l'état civil."],
+[D,"Quelle notion correspond à : « somme versée pour compenser la disparité de niveau de vie causée par le divorce » ?",["La prestation compensatoire","La pension alimentaire","L'acompte"],"Mécanisme d'égalisation. La pension alimentaire concerne l'enfant."],
+[M,"La garde alternée, c'est…",["Une semaine chez chaque parent","Un week-end sur deux chez un parent","L'enfant chez un seul parent"],"Garde exclusive = un seul parent (rare). Garde partagée = un week-end sur deux."],
+[M,"Quel juge intervient quand un enfant est en danger ou maltraité ?",["Le juge des enfants","Le JAF","Le JAP"],"Le JAF tranche divorce, garde, pension."]
+,[K,"Un commercial ne peut pas travailler pour un concurrent pendant 1 an dans sa région. Quelle clause ?",["La clause de non-concurrence","La clause de confidentialité","La clause de réserve de propriété"],"Elle doit être limitée (durée, zone) et proportionnée."]
+];
+
+const box=document.getElementById('box');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let list,i,score,N=100,pseudo='';
+const S='<svg class="ico" viewBox="0 0 100 100" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">';
+const ICON={
+ 0:S+'<circle cx="50" cy="50" r="38" stroke="#e5484d"/><path d="M34 40l8 6M66 40l-8 6M34 72q16-16 32 0" stroke="#e5484d"/></svg>',
+ 1:S+'<circle cx="50" cy="50" r="38" stroke="#1b1b1b"/><path d="M34 42h.1M66 42h.1M36 66h28" stroke="#1b1b1b"/></svg>',
+ 2:S+'<path d="M24 46h14v32H24zM38 50l14-26q8 0 8 10v10h18q8 0 6 10l-4 20q-2 6-8 6H38" stroke="#1b1b1b"/></svg>',
+ 3:S+'<path d="M50 12l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" stroke="#1b1b1b" fill="#F3C300"/></svg>',
+ 4:S+'<path d="M30 16h40v26q0 20-20 24-20-4-20-24zM30 24H16q0 18 16 20M70 24h14q0 18-16 20M50 66v14M34 84h32" stroke="#1b1b1b" fill="#F3C300"/></svg>',
+ 5:S+'<path d="M14 72l6-38 22 20 8-30 8 30 22-20 6 38z" stroke="#1b1b1b" fill="#F3C300"/><path d="M14 84h72" stroke="#1b1b1b"/></svg>'
+};
+function verdict(s){
+ if(s===100)return[5,"Tu es dieu ?","Aucune erreur. On s'incline."];
+ if(s>=80)return[4,"T'es un GOAT","Le droit n'a plus de secret pour toi."];
+ if(s>=60)return[3,"Wow","Du très solide, l'examen peut trembler."];
+ if(s>=40)return[2,"Pas mal !","Tu tiens la route, encore un peu de révision."];
+ if(s>=20)return[1,"Ça passe","Juste la moyenne des courageux. Retourne voir ton cours."];
+ return[0,"T'es pas fait pour !","Respire, ouvre ton cours et reviens plus fort."];
+}
+function start(){
+ list=sh(Q.map(x=>({t:x[0],q:x[1],o:sh(x[2].map((v,k)=>({v,c:k===0}))),e:x[3]}))).slice(0,N);
+ i=0;score=0;show();
+}
+function home(){
+ box.classList.remove('slide');void box.offsetWidth;box.classList.add('slide');
+ box.innerHTML='<div class="c"><svg class="hero" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="#F3C300"/><path d="M33 42h.1M67 42h.1M30 60q20 22 40 0"/></svg><label class="lab" for="ps">Pseudo de promo</label><input id="ps" class="inp" maxlength="24" placeholder="Saisir votre pseudo de promo (obligatoire)" autocomplete="off" value="'+pseudo.replace(/"/g,'')+'"><label class="lab">Nombre de questions</label><div class="seg"><button data-n="50">50 questions</button><button data-n="100" class="on">100 questions</button></div><button class="btn" id="go">C\'est parti</button></div>';
+ box.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{N=+b.dataset.n;box.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b))});
+ N=100;
+ const ps=document.getElementById('ps'),go=document.getElementById('go');
+ const chk=()=>{go.disabled=!ps.value.trim()};chk();ps.oninput=()=>{ps.classList.remove('err');chk()};
+ go.onclick=()=>{pseudo=ps.value.trim();if(!pseudo){ps.classList.add('err');ps.focus();return}start()};
+}
+function show(){
+ const x=list[i];
+ box.innerHTML='<div class="bar"><i style="width:'+(i/N*100)+'%"></i></div><div class="meta"><span>Question '+(i+1)+' / '+N+'</span><span>Score : '+score+'</span><button class="menu" id="mn"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Menu</button></div><span class="tag">'+x.t+'</span><p class="q"></p><div id="opts"></div><div id="fb"></div><div id="nx"></div>';
+ box.querySelector('.q').textContent=x.q;
+ box.classList.remove('slide');void box.offsetWidth;box.classList.add('slide');
+ document.getElementById('mn').onclick=()=>{if(confirm('Retourner au menu ? La partie en cours sera perdue.'))home()};
+ document.getElementById('opts').classList.add('stag');
+ const o=document.getElementById('opts');
+ x.o.forEach(a=>{const b=document.createElement('button');b.className='opt';b.textContent=a.v;b.onclick=()=>answer(b,a);b.style.animationDelay=(o.children.length*0.08+0.15)+'s';o.appendChild(b)});
+ window.scrollTo({top:0});
+}
+function answer(b,a){
+ const bs=[...document.querySelectorAll('.opt')];
+ bs.forEach((n,k)=>{n.disabled=true;if(list[i].o[k].c)n.classList.add('ok')});
+ if(a.c)score++;else b.classList.add('ko');
+ document.getElementById('fb').innerHTML='<div class="fb"><b>'+(a.c?'Bien joué ! ':'Raté. ')+'</b>'+list[i].e+'</div>';
+ const n=document.getElementById('nx');
+ n.innerHTML='<button class="btn">'+(i===N-1?'Voir mon score':'Question suivante')+'</button>';
+ n.firstChild.onclick=()=>{i++;i<N?show():end()};
+ n.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(){
+ const s100=Math.round(score/N*100),v=verdict(s100);
+ let conf='';
+ if(s100>=60){for(let k=0;k<26;k++)conf+='<i style="left:'+Math.random()*100+'%;background:'+['#F3C300','#1b1b1b','#e5484d','#2fb344'][k%4]+';animation-delay:'+Math.random()*1.5+'s"></i>'}
+ const nm=pseudo?'<div class="pseudo"></div>':'';
+ box.innerHTML='<div class="c end"><div class="conf">'+conf+'</div>'+nm+'<div class="anim a'+v[0]+'">'+ICON[v[0]]+'</div><div class="big">'+s100+'/100</div>'+(N<100?'<div class="sub">'+score+' bonnes réponses sur '+N+'</div>':'<div class="sub">'+score+' bonnes réponses sur 100</div>')+'<div class="verdict">'+v[1]+'</div><p>'+v[2]+'</p><p class="thx">Le troubadour vous remercie.</p><button class="btn" id="rp">Rejouer</button></div>';
+ if(pseudo)box.querySelector('.pseudo').textContent=pseudo;
+ document.getElementById('rp').onclick=home;
+ window.scrollTo({top:0});
+}
+const th=document.getElementById('th');
+if(localStorage.getItem('qd')==='1')document.body.classList.add('dark');
+th.onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('qd',document.body.classList.contains('dark')?'1':'0')}catch(e){}};
+home();
+</script></body></html>
